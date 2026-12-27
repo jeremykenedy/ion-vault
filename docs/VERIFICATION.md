@@ -4,7 +4,7 @@
 
 The signed app opened its settings and preview on Google TV API 34 at 1920 by 1080. The two native captures show the scene advancing. The provider exposes 16 choices plus randomization. The host suite covers declared choices, defaults, invalid values, randomization and loading the four original settings without requiring the added controls.
 
-[Current preview and settings](CONFIGURATION.md#current-preview) show this build. Physical Fire TV performance, sustained frame rates and the complete profile matrix remain separate checks.
+[Current preview and settings](CONFIGURATION.md#current-preview) show this build. Native checks also exercised round geometry with copper and matte surfaces and square geometry with mirror reflections. Physical Fire TV performance and sustained frame rates remain unmeasured.
 
 ## Historical version 1.0.0
 
