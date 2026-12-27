@@ -14,7 +14,7 @@ final class VaultRenderer implements GLSurfaceView.Renderer {
   private final Context context;
   private final VaultOptions options;
   volatile float seconds;
-  private int program, width, height;
+  private int program, width, height, timeUniform;
   private FloatBuffer vertices;
 
   VaultRenderer(Context context, VaultOptions options) {
@@ -55,12 +55,22 @@ final class VaultRenderer implements GLSurfaceView.Renderer {
     glUniform1f(glGetUniformLocation(p, "intensity"), options.brightness);
     glUniform1f(glGetUniformLocation(p, "density"), options.density);
     glUniform1f(glGetUniformLocation(p, "palette"), options.palette);
+    glUniform1f(glGetUniformLocation(p, "profile"), options.geometry);
+    glUniform1f(glGetUniformLocation(p, "camera"), options.camera);
+    glUniform1f(glGetUniformLocation(p, "reflection"), options.reflection);
+    glUniform1f(glGetUniformLocation(p, "metal"), options.material);
+    glUniform1f(glGetUniformLocation(p, "fog"), options.fog);
+    glUniform1f(glGetUniformLocation(p, "lens"), options.lens);
+    glUniform1f(glGetUniformLocation(p, "passageWidth"), options.width);
+    glUniform1f(glGetUniformLocation(p, "pattern"), options.lightPattern);
+    glUniform1f(glGetUniformLocation(p, "rails"), options.rails);
     return p;
   }
 
   @Override
   public void onSurfaceCreated(GL10 gl, EGLConfig config) {
     program = link("scene.frag");
+    timeUniform = glGetUniformLocation(program, "time");
     glEnableVertexAttribArray(0);
     glClearColor(.003f, .005f, .014f, 1);
     vertices = ByteBuffer.allocateDirect(32).order(ByteOrder.nativeOrder()).asFloatBuffer();
@@ -118,9 +128,9 @@ final class VaultRenderer implements GLSurfaceView.Renderer {
 
   @Override
   public void onDrawFrame(GL10 gl) {
-    float t = seconds * options.speed;
+    float t = seconds * options.speed * options.direction;
     glUseProgram(program);
-    glUniform1f(glGetUniformLocation(program, "time"), t);
+    glUniform1f(timeUniform, t);
     glVertexAttribPointer(0, 2, GL_FLOAT, false, 0, vertices);
     glDrawArrays(GL_TRIANGLE_STRIP, 0, 4);
   }

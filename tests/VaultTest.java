@@ -17,6 +17,12 @@ public final class VaultTest {
             && defaults.density == 1
             && defaults.speed == 1
             && defaults.brightness == 1);
+    VaultOptions legacy =
+        new VaultOptions(new String[] {"amber", "short", "flowing", "dim"}, new Random(2), false);
+    check(legacy.palette == 1 && legacy.density == 2 && legacy.speed == 1.55f);
+    check(legacy.geometry == 0 && legacy.camera == 1 && legacy.material == 0);
+    check(legacy.rails == 2 && legacy.frameRate == 30 && legacy.resolution == 1280);
+    check(legacy.width == 1 && legacy.direction == 1 && legacy.reflection == .5f);
     check(!VaultOptions.supported(null, "random"));
     check(!VaultOptions.supported("palette", null));
     check(!VaultOptions.supported("palette", "invalid"));

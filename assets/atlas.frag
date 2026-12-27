@@ -1,6 +1,7 @@
 precision highp float;
 varying vec2 uv;
 uniform float time, aspect, intensity, palette, density;
+uniform float rails;
 uniform sampler2D noiseTex;
 
 vec3 accent() {
@@ -23,7 +24,9 @@ void main() {
     vec2 screw = (edge-vec2(.42,.39))*vec2(1.,4.);
     steel *= .18+.82*smoothstep(.024,.044,length(screw));
     float x = abs(q.x);
-    float rail = abs(x-(uv.x>.5 ? .69 : 1.11));
+    float rail=abs(x-.9);
+    if(rails>1.5)rail=min(abs(x-.52),abs(x-1.25));
+    if(rails>2.5)rail=min(rail,abs(x-.89));
     float gate = 1.-smoothstep(.32,.34,edge.y);
     float stripe = exp(-rail*10.);
     float led = gate*(1.-smoothstep(.025,.047,rail));

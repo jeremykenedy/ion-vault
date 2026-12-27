@@ -13,6 +13,7 @@ public final class VaultSceneView extends GLSurfaceView {
   private final VaultRenderer renderer;
   private final Handler handler = new Handler(Looper.getMainLooper());
   private boolean running;
+  private final VaultOptions options;
   private long previous;
   private final Runnable tick =
       new Runnable() {
@@ -23,7 +24,7 @@ public final class VaultSceneView extends GLSurfaceView {
           renderer.seconds += Math.min(.1f, Math.max(0, now - previous) * .001f);
           previous = now;
           requestRender();
-          handler.postDelayed(this, 33);
+          handler.postDelayed(this, 1000 / options.frameRate);
         }
       };
 
@@ -33,12 +34,11 @@ public final class VaultSceneView extends GLSurfaceView {
     String[] values = new String[VaultOptions.SCHEMA.length];
     for (int i = 0; i < values.length; i++)
       values[i] = prefs.getString(VaultOptions.SCHEMA[i][0], VaultOptions.SCHEMA[i][2]);
-    renderer =
-        new VaultRenderer(
-            context,
-            new VaultOptions(values, new Random(), prefs.getBoolean("randomize_all", false)));
+    options = new VaultOptions(values, new Random(), prefs.getBoolean("randomize_all", false));
+    renderer = new VaultRenderer(context, options);
     setEGLContextClientVersion(2);
     setEGLConfigChooser(8, 8, 8, 0, 0, 0);
+    setPreserveEGLContextOnPause(true);
     setRenderer(renderer);
     setRenderMode(RENDERMODE_WHEN_DIRTY);
   }
@@ -48,7 +48,7 @@ public final class VaultSceneView extends GLSurfaceView {
     super.onSizeChanged(width, height, oldWidth, oldHeight);
     if (width <= 0 || height <= 0) return;
     // Limit fragment work on TV GPUs while preserving the display aspect.
-    float scale = Math.min(1f, 1280f / Math.max(width, height));
+    float scale = Math.min(1f, (float) options.resolution / Math.max(width, height));
     getHolder().setFixedSize(Math.round(width * scale), Math.round(height * scale));
   }
 
